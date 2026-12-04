@@ -6,7 +6,7 @@ const pool = mysql.createPool({
     port: process.env.DB_PORT || 4000,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: "rudra",
+    database: process.env.DB_NAME || "rudra",
 
     ssl: {
         minVersion: "TLSv1.2"
