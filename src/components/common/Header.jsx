@@ -1,240 +1,187 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
-  MdLanguage,
-  MdNotificationsNone,
-  MdAccountCircle,
+  MdBusiness,
+  MdMenu,
   MdKeyboardArrowDown,
   MdKeyboardArrowUp,
-  MdMenu,
-  MdClose,
   MdLogout,
   MdSettings,
   MdPerson,
-  MdBusiness,
 } from "react-icons/md";
 
-const Header = () => {
-  const [language, setLanguage] = useState("English");
-  const [showLanguage, setShowLanguage] = useState(false);
+import { useAuth } from "../../context/AuthContext";
+
+const Header = ({ onMenuClick }) => {
   const [showProfile, setShowProfile] = useState(false);
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
 
-  const toggleLanguage = () => {
-    setShowLanguage(!showLanguage);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
     setShowProfile(false);
+    navigate("/login", { replace: true });
   };
 
-  const toggleProfile = () => {
-    setShowProfile(!showProfile);
-    setShowLanguage(false);
-  };
+  const firstLetter =
+    user?.full_name?.charAt(0)?.toUpperCase() || "U";
 
   return (
-    <header className="w-full bg-white border-b border-slate-200 shadow-sm">
+    <header className="w-full h-[80px] shrink-0 bg-white border-b border-[#E8E5E1] shadow-sm relative z-50">
 
-      {/* MAIN HEADER */}
-
-      <div className="min-h-[82px] px-4 lg:px-7 flex items-center justify-between gap-4">
+      <div className="h-full px-2 sm:px-3 lg:px-4 flex items-center justify-between">
 
         {/* LEFT SECTION */}
+        <div className="flex items-center gap-4 sm:gap-3 min-w-0">
 
-        <div className="flex items-center gap-3 min-w-0">
+          {/* MENU BUTTON */}
+          <button
+            onClick={onMenuClick}
+            className="w-10 h-10 flex items-center justify-center rounded-lg text-[#783B35] hover:bg-[#F8F2F0] transition-all duration-200 shrink-0"
+            aria-label="Toggle Sidebar"
+          >
+            <MdMenu size={30} />
+          </button>
 
-          {/* LOGO ICON */}
+          {/* BRAND */}
+          <div className="flex items-center gap-3 min-w-0">
 
-          <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#102944] text-white shadow-md">
-            <MdBusiness className="text-3xl" />
+            {/* COMPANY NAME */}
+            <div className="min-w-0 flex items-center gap-3 whitespace-nowrap">
+
+  <h1
+    className="text-[25px] sm:text-[30px] lg:text-[45px] font-thin text-[#783B35] leading-none"
+    style={{ fontFamily: "'Engagement', sans-serif" }}
+  >
+    Rudra <span className="text-[#A77B50]">Enterprise</span>
+  </h1>
+
+  <span
+    className="hidden sm:block text-[9px] lg:text-[14px] font-body text-[#8A817C] tracking-[1.5px] uppercase border-l border-[#D8CCC5] pl-3"
+    style={{ fontFamily: "'DM Sans', sans-serif" }}
+  >
+    Import & Customer Delivery Control
+  </span>
+
+</div>
           </div>
-
-          {/* COMPANY NAME */}
-
-          <div className="min-w-0">
-
-            <h1 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-[#102944] tracking-wide leading-tight">
-              RUDRA ENTERPRISE
-            </h1>
-
-            <p className="text-[10px] sm:text-xs lg:text-sm font-semibold text-[#0e9e91] tracking-wider mt-1">
-              IMPORT & CUSTOMER DELIVERY CONTROL
-            </p>
-
-          </div>
-
         </div>
 
         {/* RIGHT SECTION */}
-
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-
-          {/* LANGUAGE DROPDOWN */}
-
-          <div className="relative">
-
-            <button
-              onClick={toggleLanguage}
-              className="flex items-center gap-1.5 sm:gap-2 rounded-lg border border-slate-200 px-2.5 sm:px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-teal-500 transition"
-            >
-              <MdLanguage className="text-xl text-[#0e9e91]" />
-
-              <span className="hidden sm:block">
-                {language === "English" ? "English" : "中文"}
-              </span>
-
-              <MdKeyboardArrowDown className="text-lg" />
-            </button>
-
-            {showLanguage && (
-              <div className="absolute right-0 top-12 w-40 bg-white border border-slate-200 rounded-xl shadow-xl z-50 p-1">
-
-                <button
-                  onClick={() => {
-                    setLanguage("English");
-                    setShowLanguage(false);
-                  }}
-                  className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-teal-50 text-sm font-medium text-slate-700"
-                >
-                  🇬🇧 English
-                </button>
-
-                <button
-                  onClick={() => {
-                    setLanguage("Chinese");
-                    setShowLanguage(false);
-                  }}
-                  className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-teal-50 text-sm font-medium text-slate-700"
-                >
-                  🇨🇳 中文 Chinese
-                </button>
-
-              </div>
-            )}
-
-          </div>
-
-          {/* NOTIFICATION */}
-
-          <button className="relative h-10 w-10 flex items-center justify-center rounded-lg text-[#102944] hover:bg-slate-100 transition">
-
-            <MdNotificationsNone className="text-2xl" />
-
-            <span className="absolute top-1 right-1 h-4 min-w-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">
-              3
-            </span>
-
-          </button>
+        <div className="flex items-center gap-3 sm:gap-4">
 
           {/* PROFILE */}
-
           <div className="relative">
 
             <button
-              onClick={toggleProfile}
-              className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-slate-50 transition"
+              onClick={() => setShowProfile(!showProfile)}
+              className="flex items-center gap-3 rounded-xl px-2 sm:px-3 py-2 hover:bg-[#F8F5F3] transition-all duration-200"
             >
 
-              <div className="h-10 w-10 rounded-full bg-[#102944] text-white flex items-center justify-center">
-                <MdAccountCircle className="text-3xl" />
+              {/* AVATAR */}
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#A77B50] text-white flex items-center justify-center text-lg font-semibold shadow-sm">
+                {firstLetter}
               </div>
 
+              {/* USER DETAILS */}
               <div className="hidden sm:block text-left">
 
-                <p className="text-sm font-bold text-[#102944]">
-                  Admin
+                <p className="text-[15px] font-semibold text-[#30352D] leading-tight">
+                  {user?.full_name || "User"}
                 </p>
 
-                <p className="text-[11px] text-slate-500">
-                  Administrator
+                <p className="text-[12px] text-[#8A817C] uppercase mt-1">
+                  {user?.role || "Staff"}
                 </p>
 
               </div>
 
+              {/* ARROW */}
               {showProfile ? (
-                <MdKeyboardArrowUp className="text-xl text-slate-500" />
+                <MdKeyboardArrowUp
+                  size={21}
+                  className="text-[#783B35]"
+                />
               ) : (
-                <MdKeyboardArrowDown className="text-xl text-slate-500" />
+                <MdKeyboardArrowDown
+                  size={21}
+                  className="text-[#783B35]"
+                />
               )}
 
             </button>
 
+            {/* PROFILE DROPDOWN */}
             {showProfile && (
-              <div className="absolute right-0 top-14 w-52 bg-white border border-slate-200 rounded-xl shadow-xl z-50 p-2">
+              <>
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setShowProfile(false)}
+                />
 
-                <div className="px-3 py-3 border-b border-slate-100 mb-1">
+                <div className="absolute right-0 top-14 w-64 bg-white rounded-xl shadow-xl border border-[#EAE5E0] overflow-hidden z-50">
 
-                  <p className="text-sm font-bold text-[#102944]">
-                    Admin
-                  </p>
+                  {/* USER INFO */}
+                  <div className="px-4 py-4 border-b border-[#EEE9E5]">
 
-                  <p className="text-xs text-slate-500 mt-1">
-                    admin@rudraenterprise.com
-                  </p>
+                    <p className="text-sm font-semibold text-[#783B35]">
+                      {user?.full_name || "User"}
+                    </p>
+
+                    <p className="text-xs text-[#8A817C] mt-1">
+                      {user?.email || user?.username || ""}
+                    </p>
+
+                    <span className="inline-block mt-2 px-2.5 py-1 rounded-md bg-[#F5EFEB] text-[#783B35] text-[10px] font-bold uppercase">
+                      {user?.role || "Staff"}
+                    </span>
+
+                  </div>
+
+                  {/* MENU */}
+                  <div className="p-2">
+
+                    <button
+                      onClick={() => setShowProfile(false)}
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#44403D] hover:bg-[#F8F2F0] transition"
+                    >
+                      <MdPerson size={19} className="text-[#783B35]" />
+                      My Profile
+                    </button>
+
+                    <button
+                      onClick={() => setShowProfile(false)}
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#44403D] hover:bg-[#F8F2F0] transition"
+                    >
+                      <MdSettings size={19} className="text-[#783B35]" />
+                      Account Settings
+                    </button>
+
+                  </div>
+
+                  {/* LOGOUT */}
+                  <div className="p-2 border-t border-[#EEE9E5]">
+
+                    <button
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#783B35] hover:bg-[#F8F2F0] transition"
+                    >
+                      <MdLogout size={19} />
+                      Logout
+                    </button>
+
+                  </div>
 
                 </div>
-
-                <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-teal-50 text-sm text-slate-700">
-                  <MdPerson className="text-lg" />
-                  My Profile
-                </button>
-
-                <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-teal-50 text-sm text-slate-700">
-                  <MdSettings className="text-lg" />
-                  Account Settings
-                </button>
-
-                <div className="border-t border-slate-100 my-1"></div>
-
-                <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-red-50 text-sm text-red-600">
-                  <MdLogout className="text-lg" />
-                  Logout
-                </button>
-
-              </div>
+              </>
             )}
 
           </div>
-
         </div>
 
       </div>
-
-      {/* BOTTOM NAVIGATION INFO */}
-
-      <div className="hidden md:flex items-center gap-3 px-7 py-2 bg-[#102944] text-white text-xs font-medium">
-
-        <span className="text-teal-300">BUSINESS FLOW</span>
-
-        <span className="text-slate-500">|</span>
-
-        <span>China Sourcing</span>
-
-        <span className="text-teal-400">→</span>
-
-        <span>Factory Order</span>
-
-        <span className="text-teal-400">→</span>
-
-        <span>Production</span>
-
-        <span className="text-teal-400">→</span>
-
-        <span>Warehouse</span>
-
-        <span className="text-teal-400">→</span>
-
-        <span>Shipping</span>
-
-        <span className="text-teal-400">→</span>
-
-        <span>India Delivery</span>
-
-        <div className="ml-auto flex items-center gap-2 text-teal-300">
-          <span className="h-2 w-2 rounded-full bg-teal-400"></span>
-          System Online
-        </div>
-
-      </div>
-
     </header>
   );
 };

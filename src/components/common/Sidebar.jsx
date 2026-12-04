@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
 import {
@@ -14,36 +13,31 @@ import {
   MdInventory,
   MdLocalShipping,
   MdReceipt,
-  MdBarChart,
-  MdKeyboardArrowDown,
-  MdChevronRight,
-  MdMenu,
-  MdClose,
-  MdWarehouse,
-  MdAssignment,
-  MdPayments,
-  MdVerified,
+  MdExpandMore,
   MdFactory,
+  MdPayments,
   MdAssessment,
+  MdAssignment,
+  MdWarehouse,
+  MdVerified,
+  MdAccountBalance,
+  MdSupportAgent,
 } from "react-icons/md";
 
-const menuGroups = [
+const menuItems = [
   {
     title: "Dashboard",
-    icon: MdDashboard,
     path: "/dashboard",
-    type: "link",
+    icon: MdDashboard,
   },
   {
     title: "Customer & Enquiry",
-    icon: MdPeople,
     path: "/entries/enquiry",
-    type: "link",
+    icon: MdSupportAgent,
   },
   {
     title: "Masters",
     icon: MdLayers,
-    type: "group",
     children: [
       { title: "Customer Master", path: "/masters/customers", icon: MdPeople },
       { title: "Product Catalogue", path: "/masters/products", icon: MdInventory },
@@ -54,7 +48,6 @@ const menuGroups = [
   {
     title: "Entries",
     icon: MdAssignment,
-    type: "group",
     children: [
       { title: "Sample Approval", path: "/entries/samples", icon: MdCheckCircle },
       { title: "Purchase Orders", path: "/entries/purchase-orders", icon: MdShoppingCart },
@@ -64,35 +57,32 @@ const menuGroups = [
   },
   {
     title: "Operations",
-    icon: MdSettings,
-    type: "group",
+    icon: MdFactory,
     children: [
       { title: "Production Tracking", path: "/operations/production", icon: MdFactory },
       { title: "Packing & Carton Proof", path: "/operations/packing", icon: MdInventory },
       { title: "Quality Inspection", path: "/operations/quality", icon: MdVerified },
       { title: "China Warehouse", path: "/operations/china-warehouse", icon: MdWarehouse },
       { title: "Freight & Container", path: "/operations/shipping", icon: MdLocalShipping },
-      { title: "Import & Customs", path: "/operations/customs", icon: MdDescription },
+      { title: "Import & Customs", path: "/operations/customs", icon: MdAccountBalance },
       { title: "India Warehouse", path: "/operations/india-warehouse", icon: MdWarehouse },
     ],
   },
   {
     title: "Sales & Delivery",
     icon: MdReceipt,
-    type: "group",
     children: [
       { title: "Sales Invoice", path: "/sales/invoice", icon: MdReceipt },
       { title: "Customer Dispatch", path: "/sales/dispatch", icon: MdLocalShipping },
-      { title: "Delivery Proof", path: "/sales/delivery-proof", icon: MdVerified },
+      { title: "Delivery Proof", path: "/sales/delivery-proof", icon: MdCheckCircle },
       { title: "Returns & Claims", path: "/sales/returns", icon: MdAssignment },
     ],
   },
   {
     title: "Reports",
-    icon: MdBarChart,
-    type: "group",
+    icon: MdAssessment,
     children: [
-      { title: "Customer Reports", path: "/reports/customers", icon: MdAssessment },
+      { title: "Customer Reports", path: "/reports/customers", icon: MdPeople },
       { title: "Purchase Reports", path: "/reports/purchase", icon: MdShoppingCart },
       { title: "Production Reports", path: "/reports/production", icon: MdFactory },
       { title: "Stock Reports", path: "/reports/stock", icon: MdInventory },
@@ -101,144 +91,122 @@ const menuGroups = [
   },
   {
     title: "Settings",
-    icon: MdSettings,
     path: "/settings",
-    type: "link",
+    icon: MdSettings,
   },
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ collapsed = false }) => {
   const location = useLocation();
+  const [openGroup, setOpenGroup] = useState("");
 
-  const [openGroup, setOpenGroup] = useState(() => {
-    const activeGroup = menuGroups.find(
-      (group) =>
-        group.children?.some(
-          (child) => child.path === location.pathname
-        )
+  useEffect(() => {
+    const activeGroup = menuItems.find((item) =>
+      item.children?.some((child) => child.path === location.pathname)
     );
 
-    return activeGroup?.title || "";
-  });
-
-  const [collapsed, setCollapsed] = useState(false);
+    setOpenGroup(activeGroup?.title || "");
+  }, [location.pathname]);
 
   const toggleGroup = (title) => {
+    if (collapsed) return;
+
     setOpenGroup((prev) => (prev === title ? "" : title));
   };
 
-  const linkStyle = ({ isActive }) =>
-    `flex items-center gap-3 px-4 py-3 rounded-lg mx-2 text-sm font-medium transition-all duration-200
-    ${
-      isActive
-        ? "bg-teal-500 text-white shadow-md shadow-teal-900/30"
-        : "text-slate-200 hover:bg-white/10 hover:text-white"
+  const linkClass = ({ isActive }) =>
+    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all duration-200 ${isActive
+      ? "bg-[#F1E7E3] text-[#783B35] shadow-sm"
+      : "text-[#F0E5E1] hover:bg-white/10 hover:text-white"
     }`;
 
   return (
     <aside
-      className={`${
-        collapsed ? "w-[76px]" : "w-[255px]"
-      } h-screen bg-[#102944] text-white flex flex-col shrink-0 transition-all duration-300`}
+      className={`h-screen flex flex-col shrink-0 overflow-hidden bg-[#48201d] border-r border-[#8A514A] transition-all duration-300 ${collapsed ? "w-[78px]" : "w-[260px]"
+        }`}
     >
-      {/* SIDEBAR BRAND */}
+      {/* Brand Section */}
+     <div className="h-20 flex items-center justify-center px-3 shrink-0 border-b border-white/15">
 
-      <div className="h-[85px] px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+  <div className="w-full p-2 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center">
+
+    <span
+      className="text-[#F0E5E1] text-2xl whitespace-nowrap"
+      style={{ fontFamily: "'Bellefair', sans-serif" }}
+    >
+      {collapsed ? "ERP" : "RUDRA ERP"}
+    </span>
+
+    {!collapsed && (
+      <span
+        className="mt-1 text-[11px] font-body text-white tracking-[1.2px] uppercase text-center whitespace-nowrap"
+        style={{ fontFamily: "'DM Sans', sans-serif" }}
+      >
+        ENTERPRISE MANAGEMENT
+      </span>
+    )}
+
+  </div>
+
+</div>
+
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 py-5 space-y-1">
         {!collapsed && (
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-teal-500 flex items-center justify-center text-2xl font-bold">
-              R
-            </div>
-
-            <div>
-              <h2 className="text-lg font-extrabold tracking-wide">
-                RUDRA
-              </h2>
-              <p className="text-xs font-semibold tracking-widest text-teal-300">
-                ENTERPRISE
-              </p>
-            </div>
-          </div>
-        )}
-
-        <button
-          onClick={() => setCollapsed(!collapsed)}
-          className="p-2 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
-          title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-        >
-          {collapsed ? <MdMenu size={23} /> : <MdClose size={21} />}
-        </button>
-      </div>
-
-      {/* MENU LIST */}
-
-      <nav className="flex-1 overflow-y-auto py-4 space-y-1">
-        {!collapsed && (
-          <p className="px-5 pb-3 text-[10px] font-bold tracking-[2px] text-slate-400 uppercase">
-            Main Navigation
+          <p className="text-[10px] font-semibold uppercase tracking-[1.8px] text-[#D7BDB7] px-3 mb-4">
+            Main Menu
           </p>
         )}
 
-        {menuGroups.map((group) => {
-          const Icon = group.icon;
+        {menuItems.map((item) => {
+          const Icon = item.icon;
+          const isGroup = Boolean(item.children);
+          const isOpen = openGroup === item.title;
 
-          const isOpen = openGroup === group.title;
-
-          const hasActiveChild = group.children?.some(
+          const isChildActive = item.children?.some(
             (child) => child.path === location.pathname
           );
 
-          if (group.type === "link") {
+          if (!isGroup) {
             return (
               <NavLink
-                key={group.title}
-                to={group.path}
-                className={linkStyle}
-                title={collapsed ? group.title : ""}
+                key={item.title}
+                to={item.path}
+                title={collapsed ? item.title : ""}
+                className={linkClass}
               >
-                <Icon size={21} className="shrink-0" />
-
-                {!collapsed && (
-                  <span className="flex-1">{group.title}</span>
-                )}
+                <Icon className="text-[19px] shrink-0" />
+                {!collapsed && <span>{item.title}</span>}
               </NavLink>
             );
           }
 
           return (
-            <div key={group.title}>
+            <div key={item.title}>
               <button
-                onClick={() => toggleGroup(group.title)}
-                title={collapsed ? group.title : ""}
-                className={`w-[calc(100%-16px)] mx-2 flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200
-                  ${
-                    isOpen || hasActiveChild
-                      ? "bg-white/10 text-teal-300"
-                      : "text-slate-200 hover:bg-white/10 hover:text-white"
+                onClick={() => toggleGroup(item.title)}
+                title={collapsed ? item.title : ""}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all duration-200 ${isChildActive
+                    ? "bg-white/10 text-white"
+                    : "text-[#F0E5E1] hover:bg-white/10 hover:text-white"
                   }`}
               >
-                <Icon size={21} className="shrink-0" />
+                <Icon className="text-[19px] shrink-0" />
 
                 {!collapsed && (
                   <>
-                    <span className="flex-1 text-left">
-                      {group.title}
-                    </span>
-
-                    {isOpen ? (
-                      <MdKeyboardArrowDown size={21} />
-                    ) : (
-                      <MdChevronRight size={21} />
-                    )}
+                    <span className="flex-1 text-left">{item.title}</span>
+                    <MdExpandMore
+                      className={`text-lg transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                        }`}
+                    />
                   </>
                 )}
               </button>
 
-              {/* SUBMENU */}
-
               {!collapsed && isOpen && (
-                <div className="mt-1 mb-2 ml-6 pl-3 border-l border-slate-500/40 space-y-1">
-                  {group.children.map((child) => {
+                <div className="ml-[21px] mt-1 mb-2 pl-4 border-l border-white/20 space-y-1">
+                  {item.children.map((child) => {
                     const ChildIcon = child.icon;
 
                     return (
@@ -246,16 +214,13 @@ const Sidebar = () => {
                         key={child.path}
                         to={child.path}
                         className={({ isActive }) =>
-                          `flex items-center gap-3 px-3 py-2.5 rounded-md text-[12px] transition-all duration-200
-                          ${
-                            isActive
-                              ? "bg-teal-500 text-white font-semibold"
-                              : "text-slate-300 hover:bg-white/10 hover:text-white"
+                          `flex items-center gap-2.5 px-3 py-2 rounded-md text-[12px] transition-all duration-200 ${isActive
+                            ? "bg-[#F1E7E3] text-[#783B35] font-semibold shadow-sm"
+                            : "text-[#E0CCC7] hover:text-white hover:bg-white/10"
                           }`
                         }
                       >
-                        <ChildIcon size={17} />
-
+                        <ChildIcon className="text-[15px] shrink-0" />
                         <span>{child.title}</span>
                       </NavLink>
                     );
@@ -267,25 +232,26 @@ const Sidebar = () => {
         })}
       </nav>
 
-      {/* SIDEBAR FOOTER */}
+      {/* Footer */}
+      <div className="p-3 border-t border-white/15 shrink-0">
+        <div
+          className={`flex items-center ${collapsed ? "justify-center" : "gap-3 px-2"
+            } py-2`}
+        >
+          <span className="w-2 h-2 rounded-full bg-[#A9C2A8] shrink-0"></span>
 
-      {!collapsed && (
-        <div className="p-4 border-t border-white/10 shrink-0">
-          <div className="bg-white/5 rounded-lg p-3">
-            <p className="text-xs font-semibold text-teal-300">
-              RUDRA ERP
-            </p>
-
-            <p className="text-[10px] text-slate-400 mt-1">
-              Import & Delivery Management
-            </p>
-
-            <p className="text-[10px] text-slate-500 mt-2">
-              Version 1.0.0
-            </p>
-          </div>
+          {!collapsed && (
+            <div>
+              <p className="text-[11px] text-[#F0E5E1] font-medium">
+                System Online
+              </p>
+              <p className="text-[10px] text-[#D7BDB7]">
+                Rudra ERP v1.0
+              </p>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </aside>
   );
 };
