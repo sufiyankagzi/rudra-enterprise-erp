@@ -1,0 +1,5 @@
+HOST:gateway01.ap-northeast-1.prod.aws.tidbcloud.com
+PORT:4000
+USERNAME:2qjCBS65URQRSXG.root
+PASSWORD:MPNIQY9eIn6IpzF9
+DATABASE:sys

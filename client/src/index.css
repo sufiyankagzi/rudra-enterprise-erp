@@ -1,0 +1,182 @@
+/* 🔹 Google Fonts (Always on top) */
+@import url('https://fonts.googleapis.com/css2?family=Rochester&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bellefair&family=Red+Rose:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bellefair&family=Cookie&family=Red+Rose:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rouge+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cookie&family=Corinthia:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Engagement&family=Instrument+Serif:ital@0;1&family=Parisienne&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Uncial+Antiqua&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bellefair&family=Cookie&family=Red+Rose:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rouge+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amarante&family=Bebas+Neue&family=Bellefair&family=Cookie&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Red+Rose:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rouge+Script&display=swap');
+
+
+@import "tailwindcss";
+
+/* =================================
+   RUDRA ENTERPRISE ERP
+   PREMIUM BRAND THEME
+================================= */
+
+@theme {
+  /* BRAND COLORS */
+
+  --color-primary: #405841;
+  --color-primary-light: #526D53;
+  --color-primary-dark: #2D422F;
+
+  --color-secondary: #783B35;
+  --color-secondary-light: #95564E;
+
+  --color-background: #F5F3ED;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #EDEAE1;
+
+  --color-text: #30352D;
+  --color-muted: #8A8A80;
+
+  --color-accent: #A68A64;
+  --color-border: #E5E1D8;
+
+  --color-success: #557A59;
+  --color-danger: #A34F45;
+  --color-warning: #B58A45;
+
+  /* FONT FAMILY */
+
+  --font-heading: "Bellefair", serif;
+  --font-body: "Poppins", sans-serif;
+  --font-logo: "Instrument Serif", serif;
+  --font-script: "Corinthia", cursive;
+  --font-fashion: "Playfair Display", serif;
+  --font-modern: "DM Sans", sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+}
+
+/* =================================
+   GLOBAL STYLING
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: #405841;
+  color: white;
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F3ED;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B7B7A5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #405841;
+}
+
+/* =================================
+   COMMON ERP UTILITIES
+================================= */
+
+.erp-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E1D8;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(48, 53, 45, 0.04);
+}
+
+.erp-heading {
+  font-family: "Bellefair", serif;
+  color: #405841;
+}
+
+.erp-logo {
+  font-family: "Instrument Serif", serif;
+}
+
+.erp-muted {
+  color: #8A8A80;
+}
+
+/* =================================
+   HERO VIDEO SLIDER
+================================= */
+
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev {
+  color: white;
+  width: 42px;
+  height: 42px;
+}
+
+.hero-swiper .swiper-button-next::after,
+.hero-swiper .swiper-button-prev::after {
+  font-size: 18px;
+}
+
+.hero-swiper .swiper-pagination {
+  bottom: 25px !important;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 7px;
+  height: 7px;
+  background: white;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 25px;
+  border-radius: 10px;
+  opacity: 1;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 767px) {
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    display: none;
+  }
+
+  .hero-swiper .swiper-pagination {
+    bottom: 18px !important;
+  }
+}
