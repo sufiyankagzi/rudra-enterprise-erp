@@ -1,14 +1,18 @@
-const authMiddleware = require("./middleware/authMiddleware");
-const roleMiddleware = require("./middleware/roleMiddleware");
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+
 const pool = require("./config/db");
+
+const authMiddleware = require("./middleware/authMiddleware");
+const roleMiddleware = require("./middleware/roleMiddleware");
+
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+
 const app = express();
 
-// Middleware
-// Middleware
+// CORS
 const allowedOrigins = [
     process.env.FRONTEND_URL,
     "http://localhost:5173"
@@ -23,12 +27,12 @@ app.use(cors({
 
 app.use(express.json());
 
-// Home API
+// HOME API
 app.get("/", (req, res) => {
     res.send("RUDRA ERP Backend Running Successfully");
 });
 
-// Database Test
+// DATABASE TEST
 app.get("/api/test-db", async (req, res) => {
     try {
         const [rows] = await pool.query(
@@ -51,19 +55,22 @@ app.get("/api/test-db", async (req, res) => {
     }
 });
 
-// Authentication Routes
+// AUTHENTICATION ROUTES
 app.use("/api/auth", authRoutes);
 
+// AUTH PROFILE
 app.get("/api/auth/profile", authMiddleware, (req, res) => {
-
     res.status(200).json({
         success: true,
         message: "Authenticated successfully",
         user: req.user
     });
-
 });
 
+// USER MASTER ROUTES
+app.use("/api/users", userRoutes);
+
+// ADMIN DASHBOARD
 app.get(
     "/api/admin/dashboard",
     authMiddleware,
@@ -76,6 +83,7 @@ app.get(
     }
 );
 
+// STAFF DASHBOARD
 app.get(
     "/api/staff/dashboard",
     authMiddleware,
@@ -88,7 +96,7 @@ app.get(
     }
 );
 
-// Server
+// SERVER
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, "0.0.0.0", () => {

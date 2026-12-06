@@ -1,6 +1,7 @@
 const jwt = require("jsonwebtoken");
+const pool = require("../config/db");
 
-const authMiddleware = (req, res, next) => {
+const authMiddleware = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
@@ -18,11 +19,30 @@ const authMiddleware = (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        req.user = decoded;
+        // Verify current user from database
+        const [users] = await pool.execute(
+            `SELECT id, full_name, username, email, role, status
+             FROM login
+             WHERE id = ?
+             LIMIT 1`,
+            [decoded.id]
+        );
+
+        if (!users.length || Number(users[0].status) !== 1) {
+            return res.status(401).json({
+                success: false,
+                message: "Account inactive or user not found."
+            });
+        }
+
+        // Use latest database role, not old JWT role
+        req.user = users[0];
 
         next();
 
     } catch (error) {
+        console.error("Auth Middleware Error:", error);
+
         return res.status(401).json({
             success: false,
             message: "Invalid or expired token."

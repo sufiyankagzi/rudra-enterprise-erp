@@ -24,7 +24,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 // Monthly Sales Data
 const salesData = [
