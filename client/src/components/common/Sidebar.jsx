@@ -57,7 +57,7 @@ const menuItems = [
       },
       {
         title: "Item Master",
-        path: "/masters/products",
+        path: "/masters/items",
         icon: MdInventory,
         allowedRoles: ["admin", "manager"],
       },

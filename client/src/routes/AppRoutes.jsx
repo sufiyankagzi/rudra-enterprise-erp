@@ -8,6 +8,7 @@ import ProtectedRoute from "../components/common/ProtectedRoute";
 import Unauthorized from "../pages/Unauthorized";
 import Dashboard from "../pages/Dashboard";
 import UserMaster from "../pages/masters/UserMaster";
+import ItemMaster from "../pages/masters/ItemMaster";
 
 const AppRoutes = () => {
     const { isAuthenticated } = useAuth();
@@ -34,7 +35,9 @@ const AppRoutes = () => {
                             path="/dashboard"
                             element={<Dashboard />}
                         />
-<Route path="/masters/users" element={<UserMaster/>}/>
+                        <Route path="/masters/users" element={<UserMaster/>}/>
+                        <Route path="/masters/items" element={<ItemMaster/>}/>
+
                     </Route>
                 </Route>
 
