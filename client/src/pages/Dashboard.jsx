@@ -1,4 +1,3 @@
-
 import {
   MdPeople,
   MdBusiness,
@@ -24,9 +23,12 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
-// Monthly Sales Data
+// ==========================================
+// MONTHLY SALES DATA
+// ==========================================
+
 const salesData = [
   { month: "Jan", sales: 35000 },
   { month: "Feb", sales: 42000 },
@@ -42,7 +44,10 @@ const salesData = [
   { month: "Dec", sales: 110000 },
 ];
 
-// Statistics
+// ==========================================
+// STATISTICS
+// ==========================================
+
 const statistics = [
   {
     title: "Total Customers",
@@ -50,7 +55,9 @@ const statistics = [
     change: "+12.5%",
     positive: true,
     icon: MdPeople,
-    color: "bg-blue-50 text-blue-600",
+    iconBg: "bg-blue-50",
+    iconColor: "text-blue-600",
+    accent: "bg-blue-500",
   },
   {
     title: "Total Suppliers",
@@ -58,7 +65,9 @@ const statistics = [
     change: "+8.2%",
     positive: true,
     icon: MdBusiness,
-    color: "bg-teal-50 text-teal-600",
+    iconBg: "bg-emerald-50",
+    iconColor: "text-emerald-600",
+    accent: "bg-emerald-500",
   },
   {
     title: "Total Products",
@@ -66,7 +75,9 @@ const statistics = [
     change: "+5.4%",
     positive: true,
     icon: MdInventory2,
-    color: "bg-indigo-50 text-indigo-600",
+    iconBg: "bg-amber-50",
+    iconColor: "text-[#B28A45]",
+    accent: "bg-[#C49A52]",
   },
   {
     title: "Total Orders",
@@ -74,11 +85,16 @@ const statistics = [
     change: "-2.4%",
     positive: false,
     icon: MdShoppingCart,
-    color: "bg-orange-50 text-orange-600",
+    iconBg: "bg-rose-50",
+    iconColor: "text-rose-600",
+    accent: "bg-rose-500",
   },
 ];
 
-// Recent Orders
+// ==========================================
+// RECENT ORDERS
+// ==========================================
+
 const recentOrders = [
   {
     id: "#ORD-1001",
@@ -110,6 +126,10 @@ const recentOrders = [
   },
 ];
 
+// ==========================================
+// RECENT ACTIVITIES
+// ==========================================
+
 const activities = [
   {
     icon: MdReceipt,
@@ -123,16 +143,45 @@ const activities = [
     title: "Payment received",
     description: "Payment of ₹25,000 received.",
     time: "35 minutes ago",
-    color: "bg-teal-50 text-teal-600",
+    color: "bg-emerald-50 text-emerald-600",
   },
   {
     icon: MdLocalShipping,
     title: "Order dispatched",
     description: "Order #ORD-0998 has been dispatched.",
     time: "1 hour ago",
-    color: "bg-orange-50 text-orange-600",
+    color: "bg-amber-50 text-[#B28A45]",
   },
 ];
+
+// ==========================================
+// QUICK ACTIONS
+// ==========================================
+
+const quickActions = [
+  {
+    title: "Add Customer",
+    description: "Register a new customer",
+    icon: MdPeople,
+    color: "bg-blue-50 text-blue-600",
+  },
+  {
+    title: "Add Product",
+    description: "Add a new inventory item",
+    icon: MdInventory2,
+    color: "bg-amber-50 text-[#B28A45]",
+  },
+  {
+    title: "Create Order",
+    description: "Create a new sales order",
+    icon: MdShoppingCart,
+    color: "bg-emerald-50 text-emerald-600",
+  },
+];
+
+// ==========================================
+// DASHBOARD COMPONENT
+// ==========================================
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -144,104 +193,162 @@ const Dashboard = () => {
     "Admin";
 
   return (
-    <div className="space-y-6">
+    <div className="min-h-full space-y-6">
 
-      {/* Welcome Section */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#102944] p-6 md:p-8 text-white">
+      {/* ==================================
+          WELCOME SECTION
+      ================================== */}
 
-        <div className="relative z-10 max-w-2xl">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#17283F] via-[#203650] to-[#29425D] p-6 md:p-8 shadow-lg">
 
-          <p className="text-sm text-teal-300 font-medium mb-2">
-            WELCOME BACK
-          </p>
+        {/* Decorative Elements */}
 
-          <h1 className="text-2xl md:text-3xl font-bold mb-3">
-            Hello, {userName}! 👋
-          </h1>
+        <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[35px] border-white/[0.04]" />
 
-          <p className="text-slate-300 text-sm md:text-base">
-            Welcome to RUDRA Enterprise ERP.
-            Manage your business operations from one place.
-          </p>
+        <div className="absolute right-24 -bottom-32 h-64 w-64 rounded-full bg-[#C49A52]/10 blur-2xl" />
+
+        <div className="absolute right-0 bottom-0 h-1 w-full bg-gradient-to-r from-transparent via-[#C49A52] to-transparent" />
+
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+
+          <div className="max-w-2xl">
+
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/10 px-3 py-1.5 mb-4">
+
+              <span className="h-2 w-2 rounded-full bg-[#D6B36A]" />
+
+              <span className="text-[10px] font-semibold tracking-[2px] text-[#E7C989] uppercase">
+                Welcome Back
+              </span>
+
+            </div>
+
+            <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
+              Hello, {userName}! 👋
+            </h1>
+
+            <p className="text-sm md:text-base text-slate-300 leading-relaxed">
+              Welcome to RUDRA Enterprise ERP.
+              Manage your business operations from one place.
+            </p>
+
+          </div>
+
+          <div className="hidden md:flex items-center justify-center h-24 w-24 rounded-2xl bg-white/[0.07] border border-white/10">
+
+            <MdBusiness className="text-[#D6B36A] text-5xl" />
+
+          </div>
 
         </div>
 
-        <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full bg-teal-500/10" />
-        <div className="absolute right-20 -bottom-32 h-64 w-64 rounded-full bg-teal-400/10" />
-
-      </div>
+      </section>
 
 
-      {/* Statistics Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {/* ==================================
+          STATISTICS CARDS
+      ================================== */}
 
-        {statistics.map((item, index) => {
-          const Icon = item.icon;
+      <section>
 
-          return (
-            <div
-              key={index}
-              className="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow"
-            >
+        <div className="flex items-center justify-between mb-4">
 
-              <div className="flex items-center justify-between mb-5">
+          <div>
+            <h2 className="text-lg font-bold text-[#17283F]">
+              Business Overview
+            </h2>
 
-                <div className={`h-12 w-12 rounded-xl flex items-center justify-center ${item.color}`}>
-                  <Icon size={25} />
+            <p className="text-xs text-[#8490A0] mt-1">
+              Summary of your business performance
+            </p>
+          </div>
+
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+          {statistics.map((item, index) => {
+
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={index}
+                className="relative overflow-hidden bg-white rounded-xl border border-[#DFE6EE] p-5 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              >
+
+                <div className={`absolute top-0 left-0 h-1 w-full ${item.accent}`} />
+
+                <div className="flex items-center justify-between mb-5">
+
+                  <div className={`h-12 w-12 rounded-xl flex items-center justify-center ${item.iconBg}`}>
+                    <Icon size={25} className={item.iconColor} />
+                  </div>
+
+                  <span
+                    className={`text-xs font-semibold flex items-center gap-1 rounded-full px-2.5 py-1 ${
+                      item.positive
+                        ? "bg-emerald-50 text-emerald-600"
+                        : "bg-rose-50 text-rose-600"
+                    }`}
+                  >
+
+                    {item.positive ? (
+                      <MdTrendingUp size={16} />
+                    ) : (
+                      <MdTrendingDown size={16} />
+                    )}
+
+                    {item.change}
+
+                  </span>
+
                 </div>
 
-                <span
-                  className={`text-xs font-semibold flex items-center gap-1 ${
-                    item.positive
-                      ? "text-emerald-600"
-                      : "text-red-500"
-                  }`}
-                >
-                  {item.positive ? (
-                    <MdTrendingUp size={16} />
-                  ) : (
-                    <MdTrendingDown size={16} />
-                  )}
+                <p className="text-sm text-[#8490A0] font-medium">
+                  {item.title}
+                </p>
 
-                  {item.change}
-                </span>
+                <h2 className="text-2xl font-bold text-[#17283F] mt-1">
+                  {item.value}
+                </h2>
 
               </div>
+            );
+          })}
 
-              <p className="text-sm text-slate-500 font-medium">
-                {item.title}
-              </p>
+        </div>
 
-              <h2 className="text-2xl font-bold text-[#102944] mt-1">
-                {item.value}
-              </h2>
-
-            </div>
-          );
-        })}
-
-      </div>
+      </section>
 
 
-      {/* Charts & Activities */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+      {/* ==================================
+          CHART & ACTIVITIES
+      ================================== */}
 
-        {/* Sales Chart */}
-        <div className="xl:col-span-2 bg-white rounded-xl border border-slate-200 p-5">
+      <section className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+        {/* SALES CHART */}
+
+        <div className="xl:col-span-2 bg-white rounded-xl border border-[#DFE6EE] p-5 shadow-sm">
 
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
 
             <div>
-              <h2 className="text-lg font-bold text-[#102944]">
+
+              <h2 className="text-lg font-bold text-[#17283F]">
                 Sales Overview
               </h2>
 
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-[#8490A0] mt-1">
                 Monthly sales performance
               </p>
+
             </div>
 
-            <select className="border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-teal-500">
+            <select
+              className="bg-[#F4F6F9] border border-[#DCE3EB] rounded-lg px-3 py-2 text-sm text-[#17283F] font-medium outline-none focus:border-[#C49A52] focus:ring-2 focus:ring-[#C49A52]/10 cursor-pointer"
+            >
               <option>2026</option>
               <option>2025</option>
               <option>2024</option>
@@ -253,32 +360,54 @@ const Dashboard = () => {
 
             <ResponsiveContainer width="100%" height="100%">
 
-              <AreaChart data={salesData}>
+              <AreaChart
+                data={salesData}
+                margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+              >
 
                 <defs>
-                  <linearGradient id="salesGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0D9488" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#0D9488" stopOpacity={0} />
+
+                  <linearGradient
+                    id="salesGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="5%"
+                      stopColor="#C49A52"
+                      stopOpacity={0.30}
+                    />
+
+                    <stop
+                      offset="95%"
+                      stopColor="#C49A52"
+                      stopOpacity={0}
+                    />
+
                   </linearGradient>
+
                 </defs>
 
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#E2E8F0"
+                  stroke="#E9EEF4"
                 />
 
                 <XAxis
                   dataKey="month"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#64748B", fontSize: 12 }}
+                  tick={{ fill: "#8490A0", fontSize: 12 }}
+                  dy={10}
                 />
 
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#64748B", fontSize: 12 }}
+                  tick={{ fill: "#8490A0", fontSize: 12 }}
                   tickFormatter={(value) => `₹${value / 1000}k`}
                 />
 
@@ -288,17 +417,25 @@ const Dashboard = () => {
                     "Sales",
                   ]}
                   contentStyle={{
-                    borderRadius: "10px",
-                    border: "1px solid #E2E8F0",
+                    borderRadius: "12px",
+                    border: "1px solid #DFE6EE",
+                    boxShadow: "0 8px 25px rgba(23,40,63,0.10)",
+                    padding: "10px 14px",
                   }}
                 />
 
                 <Area
                   type="monotone"
                   dataKey="sales"
-                  stroke="#0D9488"
+                  stroke="#B28A45"
                   strokeWidth={3}
                   fill="url(#salesGradient)"
+                  activeDot={{
+                    r: 6,
+                    fill: "#17283F",
+                    stroke: "#C49A52",
+                    strokeWidth: 3,
+                  }}
                 />
 
               </AreaChart>
@@ -310,51 +447,59 @@ const Dashboard = () => {
         </div>
 
 
-        {/* Recent Activities */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5">
+        {/* RECENT ACTIVITIES */}
+
+        <div className="bg-white rounded-xl border border-[#DFE6EE] p-5 shadow-sm">
 
           <div className="flex items-center justify-between mb-6">
 
             <div>
-              <h2 className="text-lg font-bold text-[#102944]">
+
+              <h2 className="text-lg font-bold text-[#17283F]">
                 Recent Activities
               </h2>
 
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-[#8490A0] mt-1">
                 Latest business updates
               </p>
+
             </div>
 
-            <MdNotificationsNone
-              size={23}
-              className="text-slate-400"
-            />
+            <div className="h-10 w-10 rounded-xl bg-[#F4F6F9] flex items-center justify-center">
+
+              <MdNotificationsNone
+                size={23}
+                className="text-[#B28A45]"
+              />
+
+            </div>
 
           </div>
 
           <div className="space-y-6">
 
             {activities.map((activity, index) => {
+
               const Icon = activity.icon;
 
               return (
                 <div key={index} className="flex gap-3">
 
-                  <div className={`h-10 w-10 shrink-0 rounded-lg flex items-center justify-center ${activity.color}`}>
+                  <div className={`h-10 w-10 shrink-0 rounded-xl flex items-center justify-center ${activity.color}`}>
                     <Icon size={21} />
                   </div>
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
 
-                    <h3 className="text-sm font-semibold text-[#102944]">
+                    <h3 className="text-sm font-semibold text-[#17283F]">
                       {activity.title}
                     </h3>
 
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-[#8490A0] mt-1 leading-relaxed">
                       {activity.description}
                     </p>
 
-                    <p className="text-xs text-slate-400 mt-2">
+                    <p className="text-[11px] text-[#A0AAB7] mt-2">
                       {activity.time}
                     </p>
 
@@ -368,25 +513,33 @@ const Dashboard = () => {
 
         </div>
 
-      </div>
+      </section>
 
 
-      {/* Recent Orders */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      {/* ==================================
+          RECENT ORDERS
+      ================================== */}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-slate-200">
+      <section className="bg-white rounded-xl border border-[#DFE6EE] shadow-sm overflow-hidden">
+
+        <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-[#E9EEF4]">
 
           <div>
-            <h2 className="text-lg font-bold text-[#102944]">
+
+            <h2 className="text-lg font-bold text-[#17283F]">
               Recent Orders
             </h2>
 
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-[#8490A0] mt-1">
               Overview of your latest orders
             </p>
+
           </div>
 
-          <button className="flex items-center gap-1 text-sm font-semibold text-teal-600 hover:text-teal-700">
+          <button
+            type="button"
+            className="flex items-center gap-2 text-sm font-semibold text-[#B28A45] hover:text-[#17283F] transition-colors"
+          >
             View All
             <MdArrowForward size={18} />
           </button>
@@ -397,57 +550,83 @@ const Dashboard = () => {
 
           <table className="w-full text-left min-w-[650px]">
 
-            <thead className="bg-slate-50">
+            <thead className="bg-[#F4F6F9]">
 
-              <tr className="text-xs uppercase text-slate-500">
+              <tr className="text-[11px] uppercase tracking-wider text-[#8490A0]">
 
-                <th className="px-5 py-4 font-semibold">Order ID</th>
-                <th className="px-5 py-4 font-semibold">Customer</th>
-                <th className="px-5 py-4 font-semibold">Date</th>
-                <th className="px-5 py-4 font-semibold">Amount</th>
-                <th className="px-5 py-4 font-semibold">Status</th>
+                <th className="px-5 py-4 font-semibold">
+                  Order ID
+                </th>
+
+                <th className="px-5 py-4 font-semibold">
+                  Customer
+                </th>
+
+                <th className="px-5 py-4 font-semibold">
+                  Date
+                </th>
+
+                <th className="px-5 py-4 font-semibold">
+                  Amount
+                </th>
+
+                <th className="px-5 py-4 font-semibold">
+                  Status
+                </th>
 
               </tr>
 
             </thead>
 
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EEF1F5]">
 
               {recentOrders.map((order, index) => (
 
                 <tr
                   key={index}
-                  className="text-sm hover:bg-slate-50 transition-colors"
+                  className="text-sm hover:bg-[#F8FAFC] transition-colors"
                 >
 
-                  <td className="px-5 py-4 font-semibold text-[#102944]">
+                  <td className="px-5 py-4 font-semibold text-[#B28A45]">
                     {order.id}
                   </td>
 
-                  <td className="px-5 py-4 text-slate-600">
+                  <td className="px-5 py-4 font-medium text-[#17283F]">
                     {order.customer}
                   </td>
 
-                  <td className="px-5 py-4 text-slate-500">
+                  <td className="px-5 py-4 text-[#8490A0]">
                     {order.date}
                   </td>
 
-                  <td className="px-5 py-4 font-semibold text-[#102944]">
+                  <td className="px-5 py-4 font-semibold text-[#17283F]">
                     {order.amount}
                   </td>
 
                   <td className="px-5 py-4">
 
                     <span
-                      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold ${
                         order.status === "Completed"
                           ? "bg-emerald-50 text-emerald-700"
                           : order.status === "Pending"
-                          ? "bg-orange-50 text-orange-700"
+                          ? "bg-amber-50 text-amber-700"
                           : "bg-blue-50 text-blue-700"
                       }`}
                     >
+
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          order.status === "Completed"
+                            ? "bg-emerald-500"
+                            : order.status === "Pending"
+                            ? "bg-amber-500"
+                            : "bg-blue-500"
+                        }`}
+                      />
+
                       {order.status}
+
                     </span>
 
                   </td>
@@ -462,54 +641,51 @@ const Dashboard = () => {
 
         </div>
 
-      </div>
+      </section>
 
 
-      {/* Quick Actions */}
-      <div>
+      {/* ==================================
+          QUICK ACTIONS
+      ================================== */}
 
-        <h2 className="text-lg font-bold text-[#102944] mb-4">
-          Quick Actions
-        </h2>
+      <section>
+
+        <div className="mb-4">
+
+          <h2 className="text-lg font-bold text-[#17283F]">
+            Quick Actions
+          </h2>
+
+          <p className="text-xs text-[#8490A0] mt-1">
+            Frequently used business operations
+          </p>
+
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
-          {[
-            {
-              title: "Add Customer",
-              description: "Register a new customer",
-              icon: MdPeople,
-            },
-            {
-              title: "Add Product",
-              description: "Add a new inventory item",
-              icon: MdInventory2,
-            },
-            {
-              title: "Create Order",
-              description: "Create a new sales order",
-              icon: MdShoppingCart,
-            },
-          ].map((action, index) => {
+          {quickActions.map((action, index) => {
+
             const Icon = action.icon;
 
             return (
               <button
                 key={index}
-                className="flex items-center gap-4 bg-white border border-slate-200 rounded-xl p-5 text-left hover:border-teal-400 hover:shadow-md transition-all group"
+                type="button"
+                className="flex items-center gap-4 bg-white border border-[#DFE6EE] rounded-xl p-5 text-left hover:border-[#C49A52] hover:shadow-md transition-all duration-300 group"
               >
 
-                <div className="h-12 w-12 shrink-0 rounded-xl bg-[#102944] text-white flex items-center justify-center group-hover:bg-teal-600 transition-colors">
+                <div className={`h-12 w-12 shrink-0 rounded-xl flex items-center justify-center ${action.color} group-hover:scale-105 transition-transform`}>
                   <Icon size={23} />
                 </div>
 
                 <div className="flex-1">
 
-                  <h3 className="font-semibold text-[#102944]">
+                  <h3 className="font-semibold text-[#17283F] text-sm">
                     {action.title}
                   </h3>
 
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-[#8490A0] mt-1">
                     {action.description}
                   </p>
 
@@ -517,7 +693,7 @@ const Dashboard = () => {
 
                 <MdAdd
                   size={22}
-                  className="text-slate-400 group-hover:text-teal-600"
+                  className="text-[#A0AAB7] group-hover:text-[#B28A45] transition-colors"
                 />
 
               </button>
@@ -526,7 +702,7 @@ const Dashboard = () => {
 
         </div>
 
-      </div>
+      </section>
 
     </div>
   );
