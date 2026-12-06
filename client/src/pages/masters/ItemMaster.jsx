@@ -1,7 +1,9 @@
+
 import Swal from "sweetalert2";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../../context/useAuth";
 import JsBarcode from "jsbarcode";
+import axios from "axios";
 
 import {
     MdAdd,
@@ -326,12 +328,13 @@ const ItemMaster = () => {
     };
 
     // DELETE ITEM
-   const handleDelete = async (item) => {
+const handleDelete = async (item) => {
 
     const imageUrl = item.image
         ? getImageUrl(item.image)
         : null;
 
+    // DELETE CONFIRMATION POPUP
     const result = await Swal.fire({
         title: "Delete Item?",
 
@@ -347,6 +350,7 @@ const ItemMaster = () => {
                         ? `
                             <img
                                 src="${imageUrl}"
+                                onerror="this.style.display='none'"
                                 style="
                                     width:110px;
                                     height:110px;
@@ -354,6 +358,7 @@ const ItemMaster = () => {
                                     border-radius:14px;
                                     border:2px solid #E1E7EE;
                                     margin:10px auto 15px;
+                                    background:#F4F6F9;
                                 "
                             />
                         `
@@ -367,7 +372,6 @@ const ItemMaster = () => {
                                 align-items:center;
                                 justify-content:center;
                                 margin:10px auto 15px;
-                                color:#AAB4C1;
                                 font-size:40px;
                             ">
                                 📦
@@ -376,7 +380,7 @@ const ItemMaster = () => {
                 }
 
                 <div style="
-                    font-size:16px;
+                    font-size:17px;
                     font-weight:700;
                     color:#203650;
                 ">
@@ -395,6 +399,7 @@ const ItemMaster = () => {
                     font-size:13px;
                     color:#DC2626;
                     margin-top:18px;
+                    font-weight:600;
                 ">
                     Are you sure you want to delete this item?
                 </div>
@@ -418,7 +423,6 @@ const ItemMaster = () => {
         cancelButtonColor: "#203650",
 
         reverseButtons: true,
-
         buttonsStyling: true,
 
         customClass: {
@@ -431,7 +435,19 @@ const ItemMaster = () => {
 
     if (!result.isConfirmed) return;
 
+    // DELETE API
     try {
+
+        Swal.fire({
+            title: "Deleting Item...",
+            text: "Please wait",
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
 
         await axios.delete(
             `${API_URL}/api/items/${item.id}`,
@@ -448,26 +464,61 @@ const ItemMaster = () => {
             prev.filter((id) => id !== item.id)
         );
 
-        Swal.fire({
+        // SUCCESS POPUP
+        await Swal.fire({
             icon: "success",
             title: "Deleted Successfully!",
-            text: `${item.itemcode} has been deleted.`,
-            timer: 1800,
+            html: `
+                <div style="font-size:14px;color:#64748B;">
+                    Item <strong style="color:#203650;">
+                        ${item.itemcode}
+                    </strong> has been deleted successfully.
+                </div>
+            `,
+            timer: 2000,
+            timerProgressBar: true,
             showConfirmButton: false
         });
 
     } catch (error) {
 
+        console.error("DELETE ITEM ERROR:", error);
+        console.error("SERVER RESPONSE:", error.response?.data);
+
+        // ERROR POPUP
         Swal.fire({
             icon: "error",
             title: "Delete Failed!",
-            text: error.response?.data?.message || "Unable to delete item.",
+
+            html: `
+                <div style="
+                    font-size:13px;
+                    color:#64748B;
+                    line-height:1.6;
+                ">
+                    ${
+                        error.response?.data?.message ||
+                        error.response?.data?.error ||
+                        error.message ||
+                        "Unable to delete item."
+                    }
+                </div>
+
+                <div style="
+                    margin-top:10px;
+                    font-size:12px;
+                    color:#94A3B8;
+                ">
+                    Error Code: ${error.response?.status || "Network Error"}
+                </div>
+            `,
+
+            confirmButtonText: "OK",
             confirmButtonColor: "#203650"
         });
 
     }
 };
-
     // IMPORT EXCEL
     const handleImport = async (e) => {
         e.preventDefault();
